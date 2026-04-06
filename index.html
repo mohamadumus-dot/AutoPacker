@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autovehicle</title>
+  <link rel="stylesheet" href="styles.css"> <!-- Подключение стиle -->
+  <script src="script.js" defer></script> <!-- Подключение JavaScript -->
+  
+  <style>
+    :root{
+      --bg: #f0f0f0;
+      --card: #fff;
+      --text: #333;
+      --muted: #555;
+      --primary: #007BFF;
+      --primary-dark: #0056b3;
+      --accent: #ffd700;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://mir-s3-cdn-cf.behance.net/project_modules/1400/a9223471025577.5bb6ddcd1053b.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    header {
+      background: #004080;
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    header .brand { font-size: 1.4rem; font-weight: 600; }
+    nav a {
+      color: #fff; text-decoration: none; margin: 0 10px; font-weight: 600;
+    }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    h1 { text-align: center; margin: 6px 0 10px; font-size: 2rem; color: #222; }
+    p.lead { text-align: center; color: var(--muted); margin-bottom: 22px; }
+
+    /* Раздел Overview */
+    #overview-models {
+      padding: 38px 18px;
+      background: #fafafa;
+      border-radius: 8px;
+      margin: 18px 0;
+    }
+    #overview-models h2 { text-align: center; margin-bottom: 22px; font-size: 2rem; }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,.08);
+      transition: transform .23s ease, box-shadow .23s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 18px rgba(0,0,0,.12); }
+
+    .card-img {
+      width: 100%; height: 120px; object-fit: cover;
+    }
+    .card-content { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .card-content h3 { margin: 0; font-size: 1.0rem; color: #333; }
+    .card-content p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+    .btn {
+      display: inline-block; align-self: flex-start;
+      padding: 9px 12px; background: var(--primary); color: #fff;
+      text-decoration: none; border-radius: 6px; font-weight: 600;
+      transition: background .23s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+
+    /* Разделы советы/новости/контакты */
+    section { padding: 40px 20px; }
+
+    h2.section-title { text-align: center; margin-bottom: 20px; font-size: 2rem; color: #222; }
+
+    #tips ul { max-width: 750px; margin: 0 auto; padding-left: 20px; }
+    #tips li { margin-bottom: 12px; font-size: 1.05rem; color: var(--muted); }
+
+    .news-items { max-width: 740px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .news-item { background: #fff; padding: 12px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .news-item h3 { margin: 0 0 4px; font-size: 1.13rem; }
+    .news-item p { margin: 0; color: var(--muted); }
+
+    #contacts { text-align: center; }
+    #contact-form { max-width: 640px; margin: 0 auto; display: grid; gap: 10px; padding: 0 10px; }
+    #contact-form input, #contact-form textarea {
+      padding: 10px; border: 1px solid #ccc; border-radius: 6px; width: 80%;
+    }
+    #contact-form button { padding: 10px 16px; background: #28a745; color: #fff; border: none; border-radius: 4px; font-weight: 620; cursor: pointer; }
+    #contact-form button:hover { background: #218838; }
+
+    footer { background:#222; color:#fff; text-align:center; padding: 16px; margin-top: 30px; }
+
+    @media (max-width: 540px) {
+      header { flex-wrap: wrap; text-align: center; }
+      nav { width: 80%; display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+      main { padding: 12px; }
+      .cards-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header style="background: #004080; color: white; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; font-family: Arial, sans-serif;">
+  <div style="font-size: 1.6rem; font-weight: bold;">
+    AutoPacker
+  </div>
+  <nav>
+    <a href="index.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Главная</a>
+    <a href="Советы.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Советы</a>
+    <a href="Новости.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Новости</a>
+    <a href="Контакты.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: 600;">Контакты</a>
+    <a href="Регистрация.html" style="color: #ffd700; text-decoration: none; margin: 0 15px; font-weight: 700;">Регистрация</a>
+  </nav>
+</header>
+
+  <main>
+    <h1>Добро пожаловать в наш автосалон!</h1>
+    <p>Здесь вы найдете лучшие модели автомобилей по выгодным ценам.</p>
+
+    <!-- Раздел "Обзор моделей" -->
+<section id="overview-models" aria-labelledby="overview-models-title" style="padding: 40px 20px; background:#fafafa;">
+  <h2 id="overview-models-title" style="text-align:center; font-size:2rem; color:#222; margin-bottom:20px;">Обзор моделей</h2>
+  <div class="cards-container" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:20px; align-items:stretch;">
+    <!-- Карточка 1 -->
+    <article class="card" aria-label="Toyota Prius XW20 2008" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/5042723/e67f8e47ea9d2252db2604f8a26d2f53/1200x900" alt="Toyota Prius XW20 2008" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Toyota Prius XW20 2008</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Toyota Prius XW20 2008 года — это рестайлинговая версия гибридного автомобиля второго поколения Toyota Prius. Модель выпускалась с 2005 по 2011 год.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/toyota/prius/1131792156-420d30a8/" class="btn" aria-label="Подробнее о Toyota Prius" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 2 -->
+    <article class="card" aria-label="Mercedes-Benz S-Класс 380 II (W126) 1983" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/2156914/91075b97d745863015ead9f078d1e6df/832x624" alt="Mercedes-Benz S-Класс 380 II (W126) 1983" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Mercedes-Benz S-Класс 380 II (W126) 1983</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Mercedes-Benz S-Класс 380 II (W126) 1983 года — это автомобиль второго поколения флагманских автомобилей Mercedes-Benz, официально носившее название S-класс (Sonderklasse — «Особый класс»). Серия W126 выпускалась с 1979 по 1985 год.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/mercedes/s_klasse/1128290535-280b1bdf/?ysclid=mn2xp81gw4429997931" class="btn" aria-label="Подробнее о Mercedes-Benz S-Класс" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 3 -->
+    <article class="card" aria-label="Chevrolet Camaro III 1982" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/2128412/efa7408d642516fad357fb5fd6453c47/1200x900" alt="Chevrolet Camaro III 1982" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Chevrolet Camaro III 1982</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Chevrolet Camaro III — американский спортивный автомобиль третьего поколения, выпускавшийся подразделением Chevrolet корпорации General Motors. Дебютировал в 1982 году.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/chevrolet/camaro/1128087635-d676cf41/" class="btn" aria-label="Подробнее о Chevrolet Camaro III" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 4 -->
+    <article class="card" aria-label="Pontiac GTO 2006" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/i?id=098bd138011e031c8c5b90b328f83cb2_l-5204637-images-thumbs&n=13" alt="Pontiac GTO 2006" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Pontiac GTO 2006</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Pontiac GTO 2006 года — заднеприводный спортивный автомобиль австралийского производства от Pontiac. Это пятое поколение модели, которое производилось австралийской дочерней компанией GM Holden с 2004 по 2006 модельные годы.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/pontiac/gto/1119858959-fcb9668c/" class="btn" aria-label="Подробнее о Pontiac GTO" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 5 -->
+    <article class="card" aria-label="Toyota Supra IV (A80) 1995" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/16133285/8feff805e9756b255c55c9a1ad7abf90/832x624" alt="Toyota Supra IV (A80) 1995" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Toyota Supra IV (A80) 1995</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Toyota Supra четвёртого поколения (A80) выпускалась в 1995 году. Модель выпускалась с 1993 по 2002 год, имела один рестайлинг. Год выпуска: 1995.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/toyota/supra/1130164822-0eb331be/?itemFrom=searchline" class="btn" aria-label="Подробнее о Toyota Supra IV (A80) 1995" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 6 -->
+    <article class="card" aria-label="Mercedes-Benz S-Класс 380 II (W126) 1985" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/1669622/868013d44cf461501e27a8d14b390732/832x624" alt="Mercedes-Benz S-Класс 380 II (W126) 1985" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Mercedes-Benz S-Класс 380 II (W126) 1985</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Mercedes-Benz S-Класс 380 II (W126) — модель представительского класса, выпускавшаяся с 1979 по 1991 год. В сентябре 1985 года во Франкфурте была представлена обновлённая модель W126, которая включала изменения в конструкцию 6-цилиндровых двигателей и появление новой V-образной «восьмерки» объёмом 4,2 литра. Год выпуска: 1985.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/mercedes/s_klasse/1128778057-4445ee3e/" class="btn" aria-label="Подробнее о Mercedes-Benz S-Класс 380 II (W126) 1985" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 7 -->
+    <article class="card" aria-label="Pontiac Grand Prix IV 1980" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/6219917/f17dc047e5d8ff0d51a2d35be2adf7d9/832x624" alt="Pontiac Grand Prix IV 1980" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Pontiac Grand Prix IV 1980</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Pontiac Grand Prix — линейка автомобилей, производимых подразделением Pontiac (концерн General Motors). С 1962 по 2002 год выпускались купе, в 1988—2008 годах — седаны. Grand Prix — первый полноразмерный автомобиль Pontiac; тем не менее, модель неоднократно менялась по размеру и производительности. Год выпуска: 1980.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/pontiac/grand_prix/1129825754-c7b79d15/" class="btn" aria-label="Подробнее о Pontiac Grand Prix IV 1980" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+
+    <!-- Карточка 8 -->
+    <article class="card" aria-label="Nissan Skyline X (R34) 1998" style="display:flex; flex-direction:column; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.08);">
+      <img src="https://avatars.mds.yandex.net/get-autoru-vos/20054636/af9a54df445cd0df756427e6d3375a20/832x624" alt="Nissan Skyline X (R34) 1998" style="width:100%; height:180px; object-fit:cover;">
+      <div class="card-content" style="padding:14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+        <h3 style="margin:0; font-size:1.05rem; color:#333;">Nissan Skyline X (R34) 1998</h3>
+        <p style="margin:0; font-size:.95rem; color:#555; flex:1;">
+          Nissan Skyline X (R34) — седан десятого поколения Skyline (кузова серии R34), выпускавшийся с мая 1998 по июль 2000 года. Модель была заднеприводной, с жёстким кузовом и независимой подвеской. Год выпуска: 1998.
+        </p>
+        <a href="https://auto.ru/cars/used/sale/nissan/skyline/1131778148-f2c72206/" class="btn" aria-label="Подробнее о Nissan Skyline X (R34) 1998" style="align-self:flex-start; padding:9px 12px; background:#007BFF; color:#fff; text-decoration:none; border-radius:6px; font-weight:700;">Подробнее</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Карта автосалона/сервиса -->
+<div style="width:100%; height:400px; margin-top:20px;">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.760492710939!2d37.57867741563089!3d55.715889680546066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a54f0f3d5d9%3A0x5d0f0f4a4c9a87b!2z0J_QvtC70YzQvdC-0LvQvtCyIOKcqOG6rOG6rOGLiA!5e0!3m2!1sru!2sru!4v1615656161616!5m2!1sru!2sru" 
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy">
+  </iframe>
+</div>
+  <footer style="background:#222; color:#fff; text-align:center; padding:20px; margin-top:40px;">
+    <p>&copy; 2026 Мой автосайт. Все права защищены.</p>
+  </footer>
+</body>
+</html>
